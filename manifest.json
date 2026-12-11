@@ -1,7 +1,7 @@
 {
   "id": "vault-skyline",
   "name": "Vault Skyline",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.4.0",
   "description": "See your vault as a 3D city. Folders are skyscrapers, notes are glowing windows, and hologram signs show your stats. Optional Money mode turns a portfolio into a green and red skyline.",
   "author": "Galaxy Student",

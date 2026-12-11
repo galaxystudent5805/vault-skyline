@@ -1,12 +1,14 @@
-.vs-root { position: relative; padding: 0 !important; overflow: hidden; background: #05040c; }
+.vs-root { position: relative; overflow: hidden; background: #05040c; }
+.workspace-leaf-content .view-content.vs-root { padding: 0; }
 .vs-canvas, .vs-overlay { position: absolute; inset: 0; display: block; }
 .vs-overlay { cursor: grab; touch-action: none; }
 .vs-bar { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; align-items: center; gap: 8px; z-index: 2; pointer-events: none; }
 .vs-bar > * { pointer-events: auto; }
 .vs-title { font-size: 11px; letter-spacing: 0.24em; color: #f6dca6; font-weight: 700; margin-right: 8px; text-shadow: 0 0 12px rgba(255, 190, 120, 0.6); }
-.vs-btn { font-size: 10px !important; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 10px !important; height: auto !important;
-  background: rgba(14, 10, 26, 0.55) !important; color: #c9c2d8 !important; border: 1px solid rgba(232, 220, 255, 0.2) !important; border-radius: 2px !important; box-shadow: none !important; cursor: pointer; backdrop-filter: blur(4px); }
-.vs-btn.on { color: #ffe1a1 !important; border-color: rgba(255, 214, 140, 0.65) !important; background: rgba(70, 45, 20, 0.55) !important; }
+.vs-root button.vs-btn, .vs-root button.vs-btn:hover, .vs-root button.vs-btn:focus { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 10px; height: auto;
+  background: rgba(14, 10, 26, 0.55); color: #c9c2d8; border: 1px solid rgba(232, 220, 255, 0.2); border-radius: 2px; box-shadow: none; cursor: pointer; backdrop-filter: blur(4px); }
+.vs-root button.vs-btn:hover { color: #ffffff; border-color: rgba(232, 220, 255, 0.4); }
+.vs-root button.vs-btn.on, .vs-root button.vs-btn.on:hover { color: #ffe1a1; border-color: rgba(255, 214, 140, 0.65); background: rgba(70, 45, 20, 0.55); }
 .vs-stat { margin-left: auto; font-size: 11px; color: #f2efe8; letter-spacing: 0.06em; background: rgba(14, 10, 26, 0.55); padding: 3px 9px; border-radius: 2px; font-variant-numeric: tabular-nums; }
 .vs-key { position: absolute; left: 14px; bottom: 10px; font-size: 9.5px; letter-spacing: 0.1em; color: rgba(240, 232, 255, 0.55); text-transform: uppercase; z-index: 2; pointer-events: none; }
 .vs-tip { position: absolute; display: none; z-index: 3; pointer-events: none; white-space: pre-line; max-width: 230px;
@@ -27,7 +29,7 @@
 .vs-box-grip { position: absolute; left: -4px; top: 0; bottom: 0; width: 8px; cursor: ew-resize; }
 
 /* settings page: the note path and property rows sit under their sign */
-.vs-sub-setting { padding-left: 24px; border-top: none !important; }
+.vertical-tab-content .setting-item.vs-sub-setting { padding-left: 24px; border-top: none; }
 
 /* locked preview */
 .vs-lock { position: absolute; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(4, 6, 13, 0.35), rgba(4, 6, 13, 0.75)); }
