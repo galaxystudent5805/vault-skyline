@@ -420,7 +420,7 @@ class SkylineView extends ItemView {
       const up = () => { grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); this.S.panelWidth = this.box.offsetWidth; this.plugin.saveSettings(false); };
       grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up);
     });
-    this.registerDomEvent(window, 'keydown', (e) => { if (e.key === 'Escape' && this.shown && this.app.workspace.getActiveViewOfType(SkylineView) === this) this.closeNote(); });
+    this.registerDomEvent(this.vwin(), 'keydown', (e) => { if (e.key === 'Escape' && this.shown && this.app.workspace.getActiveViewOfType(SkylineView) === this) this.closeNote(); });
     this.key = root.createDiv({ cls: 'vs-key' });
     this.lock = root.createDiv({ cls: 'vs-lock' }); this.buildLock();
     this.o2 = this.overlay.getContext('2d');
@@ -428,17 +428,20 @@ class SkylineView extends ItemView {
       console.error('Vault Skyline: WebGL failed', e);
       root.createDiv({ cls: 'vs-err', text: "Vault Skyline needs WebGL, which isn't available here." }); return;
     }
-    this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(root);
+    // Use the view's own window: in a popped-out window, main-window observers and frames never fire.
+    const win = this.vwin(); this.rafWin = win;
+    this.ro = new win.ResizeObserver(() => this.resize()); this.ro.observe(root);
     this.wire();
     await this.rebuild(true);
     this.resize();
-    const loop = (t) => { if (this.closed) return; try { this.frame(t); } catch (e) { console.error('Vault Skyline', e); } this.raf = requestAnimationFrame(loop); };
-    this.raf = requestAnimationFrame(loop);
+    const loop = (t) => { if (this.closed) return; try { this.frame(t); } catch (e) { console.error('Vault Skyline', e); } this.raf = win.requestAnimationFrame(loop); };
+    this.raf = win.requestAnimationFrame(loop);
     this.refreshSigns(); this.registerInterval(window.setInterval(() => this.refreshSigns(), 2000));
     this.registerInterval(window.setInterval(() => { if (this.mode === 'money') this.rebuild(); }, 30000));
     this.registerInterval(window.setInterval(() => { if (this.mode === 'city') this.rebuild(); }, 60000));
   }
-  async onClose() { this.closed = true; if (this.boxComp) this.removeChild(this.boxComp); cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); }
+  async onClose() { this.closed = true; if (this.boxComp) this.removeChild(this.boxComp); (this.rafWin || window).cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); }
+  vwin() { return (this.contentEl && this.contentEl.win) || window; }
 
   initGL() {
     const gl = this.canvas.getContext('webgl', { antialias: true, alpha: false, premultipliedAlpha: false });
@@ -527,7 +530,7 @@ class SkylineView extends ItemView {
   }
   setMode(m) { this.mode = m; this.btnCity.toggleClass('on', m === 'city'); this.btnMoney.toggleClass('on', m === 'money'); this.rebuild(true); }
   resize() {
-    const r = this.contentEl.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    const r = this.contentEl.getBoundingClientRect(), d = Math.min(2, this.vwin().devicePixelRatio || 1);
     this.W = Math.max(200, r.width); this.H = Math.max(200, r.height); this.dpr = d;
     for (const cv of [this.canvas, this.overlay]) { cv.width = Math.round(this.W * d); cv.height = Math.round(this.H * d); cv.style.width = this.W + 'px'; cv.style.height = this.H + 'px'; }
     this.o2.setTransform(d, 0, 0, d, 0, 0);
